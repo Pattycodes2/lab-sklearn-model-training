@@ -35,3 +35,37 @@ Make Predictions and Evaluate:
 Accuracy is (76.6%) is low. A model that always says "stays" would already be right 73.5% of the time, because that's the % of staying customers in the data set. 
 Recall is weak (0.43): of the 374 customers who really left, the model caught only 161 and missed 213. 
 Precision is low (0.58): of the 278 customers it flagged as churners, 161 really left and 117 were false alarms.
+
+Experimenting with K values:
+Best K value: 9 (Accuracy: 78.85%, IMPROVING FROM 76.6%) K=9 gives the highest accuracy, but also good precision and recall.
+
+## RECOMMENDATIONS
+
+### 1. What is the model's accuracy?
+- The best model is KNN with **K = 9**: **78.9% accuracy**, 0.65 precision and **0.43 recall** on the test set.
+- That's only about 5 points better than a model that always predicts "stays" (73.5%), because most customers don't churn.
+- Recall is the weak point: the model catches only **43% of the customers who actually leave**.
+- A higher K improved accuracy and precision but lowered recall. The model got more cautious about predicting churn.
+
+### 2. What features seem most important?
+Based on churn rates across feature groups:
+- **Contract type** (strongest signal): month-to-month customers churn at **42.7%**, against 11.3% on one-year contracts and 2.8% on two-year contracts.
+- **Tenure:** **47.4%** of customers in their first year churn, against 9.5% after 4 years. The median churner leaves after 10 months.
+- **Internet service:** fiber optic customers churn at **41.9%**, against 19.0% on DSL.
+- **Payment method:** electronic check users churn at **45.3%**, against about 15–19% for the other methods.
+- **Add-on services:** customers *without* tech support or online security churn at about **42%**, against about 15% for those who have them.
+- **Monthly charges:** churners pay more (median €79.65 against €64.43).
+- **Not important:** gender (26.9% against 26.2%) and phone service make almost no difference.
+
+### 3. Recommendations to the company
+1. **Move customers to longer contracts:** offer discounts or perks to month-to-month customers who switch to a one- or two-year plan.
+2. **Focus on the first 12 months:** run an onboarding and check-in program for new customers, since this is when churn peaks.
+3. **Bundle tech support and online security:** include them free or discounted, especially for fiber customers.
+4. **Investigate the fiber optic offer:** high churn despite a premium product points to price or quality problems.
+5. **Promote automatic payments** (bank transfer or credit card) over electronic checks.
+6. **Use the model as an early-warning list:** contact flagged customers with retention offers. Expect some false alarms, and remember it currently misses more than half of churners.
+
+### 4. Limitations of the model
+- **Low recall:** 57% of churners go undetected, which is the costliest kind of mistake for the business.
+- **Imbalanced data:** only 26.5% of customers churn, so the model leans toward predicting "stays".
+- **Next steps:** KNN works better with scaled features. Try using StandardScaler from sklearn; Experiment with different K values; Consider feature engineering (create new features from existing ones), and compare with logistic regression or a random forest.
