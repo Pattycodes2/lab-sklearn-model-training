@@ -23,5 +23,8 @@ Missing values. TotalCharges is converted to numbers, which shows its 11 blanks.
 Feature selection. CustomerID is removed because it's just a label and says nothing about churn. Every other column stays, since all of them could plausibly affect churn. 
 Convert Target to 0/1. "Yes" becomes 1 and "No" becomes 0. I do this before encoding so the next step doesn't treat Churn as one more text column.
 Encoding: Columns with only two options become a single 0/1 column. Columns with three or more options, turn to dummy variables
-I also did a separate cell to Separate features (X) from target (y), as in the part1 example, to isolate the cell.
+Separate features (X) from target (y) means X is everything the model learns from (7,043 rows × 30 features), and y is the answer it tries to predict.
 Screen 1: screenshot showing an error, I didn't understand. Claude suggested I Restart Kernel and Run All. Once I did it fixed it.
+Split the Data: 80% of customers (5,634) are used to train the model. The other 20% (1,409) are kept aside to test it on customers it has never seen. This shows whether the model really works or has just memorised the training data.
+random_state=42: fixes the random shuffle, so you get the same split every time you run the cell.
+stratify=y: keeps the churn rate the same in both sets. This matters here because only about 1 in 4 customers churned.
