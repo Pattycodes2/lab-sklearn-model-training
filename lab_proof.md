@@ -18,4 +18,10 @@ Load and Explore:
 The Telco file is a CSV, so pd.read_csv gives you a DataFrame straight away. The target in this case, is the column called Churn.
 The table has 7,043 customers and 21 columns, 26.5% of customers churned (1,869 Yes and 5,174 No).
 Target values are under column 'Churn' and holds the text "Yes" and "No", not 1 and 0. That's why the counts compare against 'Yes' and 'No'. 
-
+Data preprocessing:
+Missing values. TotalCharges is converted to numbers, which shows its 11 blanks. They belong to brand-new customers who haven't paid anything yet, so 0 is the honest value to fill in.
+Feature selection. CustomerID is removed because it's just a label and says nothing about churn. Every other column stays, since all of them could plausibly affect churn. 
+Convert Target to 0/1. "Yes" becomes 1 and "No" becomes 0. I do this before encoding so the next step doesn't treat Churn as one more text column.
+Encoding: Columns with only two options become a single 0/1 column. Columns with three or more options, turn to dummy variables
+I also did a separate cell to Separate features (X) from target (y), as in the part1 example, to isolate the cell.
+Screen 1: screenshot showing an error, I didn't understand. Claude suggested I Restart Kernel and Run All. Once I did it fixed it.
